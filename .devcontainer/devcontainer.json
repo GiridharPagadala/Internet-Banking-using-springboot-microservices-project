@@ -1,0 +1,27 @@
+{
+  "name": "Internet Banking",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "humao.rest-client"
+      ]
+    }
+  },
+  "forwardPorts": [8080, 8761, 8081, 8082, 8083],
+  "portsAttributes": {
+    "8080": { "label": "API Gateway" },
+    "8761": { "label": "Eureka Dashboard" },
+    "8081": { "label": "Customer Service" },
+    "8082": { "label": "Account Service" },
+    "8083": { "label": "Transaction Service" }
+  }
+}

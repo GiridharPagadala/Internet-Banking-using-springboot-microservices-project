@@ -20,6 +20,7 @@
 
     <!-- Each microservice is added here as we build it -->
     <modules>
+        <module>discovery-server</module>
     </modules>
 
     <properties>

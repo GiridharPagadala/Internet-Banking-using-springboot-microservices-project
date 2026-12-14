@@ -1,27 +1,30 @@
 {
-  "name": "Internet Banking",
+  "name": "Internet Banking (Java 21 + Maven + Docker)",
   "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "none",
       "installMaven": "true"
-    }
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
   "customizations": {
     "vscode": {
       "extensions": [
         "vscjava.vscode-java-pack",
         "vmware.vscode-boot-dev-pack",
+        "ms-azuretools.vscode-docker",
         "humao.rest-client"
       ]
     }
   },
-  "forwardPorts": [8080, 8761, 8081, 8082, 8083],
+  "forwardPorts": [8080, 8761, 8081, 8082, 8083, 5432],
   "portsAttributes": {
     "8080": { "label": "API Gateway" },
     "8761": { "label": "Eureka Dashboard" },
     "8081": { "label": "Customer Service" },
     "8082": { "label": "Account Service" },
-    "8083": { "label": "Transaction Service" }
+    "8083": { "label": "Transaction Service" },
+    "5432": { "label": "PostgreSQL" }
   }
 }
